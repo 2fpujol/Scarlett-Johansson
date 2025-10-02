@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Scarlett Johansson - Minha Atriz Favorita</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .imagens {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .imagens img {
+            width: 180px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+        .acessibilidade-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: #222;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .acessibilidade-opcoes {
+            display: none;
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            padding: 16px;
+            z-index: 1000;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .acessibilidade-opcoes button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .acessibilidade-opcoes button:hover {
+            background: #444;
+        }
+        .dark-mode {
+            background: #181818 !important;
+            color: #f1f1f1 !important;
+        }
+        .dark-mode .container {
+            background: #232323 !important;
+        }
+        .dark-mode .acessibilidade-opcoes {
+            background: #232323 !important;
+            color: #f1f1f1 !important;
+        }
+    </style>
+</head>
+<body>
+    <button class="acessibilidade-btn" id="acessibilidadeBtn" title="Acessibilidade">☰</button>
+    <div class="acessibilidade-opcoes" id="acessibilidadeOpcoes">
+        <button id="toggleTemaBtn">Clarear/Escurecer</button>
+        <button id="aumentarTextoBtn">Aumentar Texto</button>
+        <button id="diminuirTextoBtn">Diminuir Texto</button>
+    </div>
+    <div class="container">
+        <h1>Scarlett Johansson</h1>
+        <div class="imagens">
+            <img src="1.jpg" alt="Scarlett Johansson 1">
+            <img src="2.jpg" alt="Scarlett Johansson 2">
+            <img src="3.jpg" alt="Scarlett Johansson 3">
+        </div>
+        <p>
+            A atriz que eu mais gosto é a Scarlett Johansson, principalmente por viver a Viúva Negra nos filmes da Marvel. Acho incrível como ela mostra a força e a coragem da personagem, mesmo sem ter superpoderes. Além disso, já fez outros filmes muito bons, provando que é supertalentosa. Para mim, ela representa bem a força feminina no cinema.
+        </p>
+    </div>
+    <script>
+        // Botão de acessibilidade
+        const acessibilidadeBtn = document.getElementById('acessibilidadeBtn');
+        const acessibilidadeOpcoes = document.getElementById('acessibilidadeOpcoes');
+        let opcoesVisiveis = false;
+
+        acessibilidadeBtn.onclick = () => {
+            opcoesVisiveis = !opcoesVisiveis;
+            acessibilidadeOpcoes.style.display = opcoesVisiveis ? 'flex' : 'none';
+        };
+
+        // Clarear/Escurecer
+        const toggleTemaBtn = document.getElementById('toggleTemaBtn');
+        toggleTemaBtn.onclick = () => {
+            document.body.classList.toggle('dark-mode');
+        };
+
+        // Aumentar/Diminuir texto
+        let tamanhoFonte = 100;
+        const aumentarTextoBtn = document.getElementById('aumentarTextoBtn');
+        const diminuirTextoBtn = document.getElementById('diminuirTextoBtn');
+
+        function atualizarFonte() {
+            document.body.style.fontSize = tamanhoFonte + '%';
+        }
+
+        aumentarTextoBtn.onclick = () => {
+            if (tamanhoFonte < 180) {
+                tamanhoFonte += 10;
+                atualizarFonte();
+            }
+        };
+
+        diminuirTextoBtn.onclick = () => {
+            if (tamanhoFonte > 70) {
+                tamanhoFonte -= 10;
+                atualizarFonte();
+            }
+        };
+    </script>
+</body>
+</html>
